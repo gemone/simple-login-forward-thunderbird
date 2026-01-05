@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "SimpleLogin Forward",
+  "version": "1.0.0",
+  "description": "Send emails via SimpleLogin reverse aliases. Automatically replaces recipients with reverse aliases when sending from a SimpleLogin alias.",
+  "author": "SimpleLogin Forward Contributors",
+  "homepage_url": "https://github.com/gemone/simple-login-forward-thunderbird",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "simplelogin-forward@extensions.thunderbird.net",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "compose",
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "api/simplelogin.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  },
+  "compose_action": {
+    "default_title": "SimpleLogin Forward",
+    "default_popup": "composePopup/composePopup.html",
+    "default_icon": "icons/icon32.png"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  }
+}

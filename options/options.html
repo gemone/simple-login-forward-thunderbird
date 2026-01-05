@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimpleLogin Forward Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SimpleLogin Forward</h1>
+      <p class="subtitle">Send emails via SimpleLogin reverse aliases</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Connection Settings</h2>
+
+        <div class="form-group">
+          <label for="apiKey">
+            API Key <span class="required">*</span>
+          </label>
+          <input type="password" id="apiKey" placeholder="Enter your SimpleLogin API key">
+          <small>
+            Get your API key from
+            <a href="https://app.simplelogin.io/dashboard/api_key" target="_blank">app.simplelogin.io/dashboard/api_key</a>
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="apiBaseUrl">API URL</label>
+          <input type="text" id="apiBaseUrl" placeholder="https://app.simplelogin.io">
+          <small>Change only if you use a self-hosted instance</small>
+        </div>
+
+        <div class="form-group">
+          <label for="hostname">Custom Hostname (optional)</label>
+          <input type="text" id="hostname" placeholder="your-domain.com">
+          <small>
+            Your custom SimpleLogin domain for reverse alias detection.
+            Only needed if you use a custom domain.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="mailboxId">Default Mailbox ID</label>
+          <input type="number" id="mailboxId" placeholder="1">
+          <small>
+            Used when creating new contacts. Get from
+            <a href="https://app.simplelogin.io/dashboard/api_key" target="_blank">API settings</a>
+          </small>
+        </div>
+
+        <div class="button-group">
+          <button id="testConnection" class="btn-secondary">
+            Test Connection
+          </button>
+        </div>
+
+        <div id="connectionStatus" class="status-message hidden"></div>
+      </section>
+
+      <section class="card">
+        <h2>General Settings</h2>
+
+        <div class="form-group checkbox">
+          <label>
+            <input type="checkbox" id="enabled">
+            <span>Enable SimpleLogin Forward</span>
+          </label>
+          <small>When disabled, emails will be sent normally without reverse alias replacement</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>How It Works</h2>
+        <ol class="instructions">
+          <li>Configure your SimpleLogin API key above</li>
+          <li>When composing an email, use a SimpleLogin alias as the sender</li>
+          <li>When you send, recipients are automatically replaced with reverse aliases</li>
+          <li>The email is sent through your normal SMTP server</li>
+          <li>Replies will go through SimpleLogin and forward to your mailbox</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Cache Management</h2>
+        <p class="info">
+          The extension caches your aliases and contacts for better performance.
+          Clear the cache if you've made changes in SimpleLogin that aren't reflected.
+        </p>
+        <button id="clearCache" class="btn-secondary">Clear Cache</button>
+      </section>
+    </main>
+
+    <footer>
+      <div class="save-bar">
+        <button id="save" class="btn-primary">Save Settings</button>
+        <span id="saveStatus" class="save-status"></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select SimpleLogin Alias</title>
+  <link rel="stylesheet" href="composePopup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Loading State -->
+    <div id="loading" class="state">
+      <div class="spinner"></div>
+      <p>Loading aliases...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="error" class="state hidden">
+      <div class="error-icon">!</div>
+      <p id="errorMessage"></p>
+      <button id="openSettings">Open Settings</button>
+      <button id="retry" class="hidden">Retry</button>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty" class="state hidden">
+      <div class="empty-icon">@</div>
+      <p>No aliases found.</p>
+      <p class="hint">Create an alias in SimpleLogin first.</p>
+    </div>
+
+    <!-- Alias List -->
+    <div id="aliasList" class="state hidden">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search aliases...">
+      </div>
+      <ul id="aliases"></ul>
+      <div id="noResults" class="no-results hidden">
+        No aliases match your search
+      </div>
+    </div>
+  </div>
+
+  <script src="composePopup.js"></script>
+</body>
+</html>
